@@ -40,7 +40,7 @@ class ProjectTest extends TestCase
         $this->assertDatabaseCount('projects', 0);
     }
 
-    public function test_project_material_must_exist(): void
+    public function test_material_must_exist(): void
     {
         $requester = User::factory()->create(['role' => 0]);
 
