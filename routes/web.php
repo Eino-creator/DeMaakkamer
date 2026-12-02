@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContractorController;
+use App\Http\Controllers\MaterialController;
+use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\RequesterController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,8 +18,13 @@ Route::middleware(['auth', 'redirect.role'])->group(function () {
 Route::middleware(['auth'])->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])->name('admin')->middleware(['admin']);
     Route::get('/contractor', [ContractorController::class, 'index'])->name('contractor')->middleware(['contractor']);
+    Route::get('/contractor/projects', [ContractorController::class, 'projects'])->name('contractorProjects')->middleware(['contractor']);
     Route::get('/requester', [RequesterController::class, 'index'])->name('requester')->middleware(['requester']);
 });
+
+Route::middleware(['auth', 'requester'])->post('/projects', [ProjectController::class, 'store'])->name('projects.store');
+Route::middleware(['auth', 'contractor'])->patch('/projects/{project}/accept', [ProjectController::class, 'accept'])->name('projects.accept');
+Route::middleware(['auth', 'admin'])->post('/materials', [MaterialController::class, 'store'])->name('materials.store');
 
 
 require __DIR__.'/settings.php';
