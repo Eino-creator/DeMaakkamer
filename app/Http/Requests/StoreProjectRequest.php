@@ -25,7 +25,7 @@ class StoreProjectRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'measurements' => ['required', 'string'],
-            'material' => ['nullable', 'string', 'in:PLA,ABS,PETG'],
+            'material_id' => ['required', 'exists:materials,id'],
         ];
     }
 }

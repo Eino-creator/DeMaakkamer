@@ -18,6 +18,13 @@ import {
 } from '@/components/ui/select'
 import {Button} from "@/components/ui/button";
 
+interface Material {
+    id: number;
+    name: string;
+}
+
+const { materials } = defineProps<{ materials: Material[] }>();
+
 const form = useForm({
     name: '',
     measurements: '',
@@ -76,16 +83,9 @@ defineOptions({
                         <SelectValue placeholder="Selecteer materiaal"/>
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="PLA">
-                            PLA
+                        <SelectItem v-for="material in materials" :key="material.id" :value="material.id">
+                            {{ material.name }}
                         </SelectItem>
-                        <SelectItem value="ABS">
-                            ABS
-                        </SelectItem>
-                        <SelectItem value="PETG">
-                            PETG
-                        </SelectItem>
-
                     </SelectContent>
                 </Select>
                 <Button class="mt-4" type="submit" :disabled="form.processing">

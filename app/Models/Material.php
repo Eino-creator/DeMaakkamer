@@ -15,9 +15,4 @@ class Material extends Model
     protected $fillable = [
         'name',
     ];
-
-    public function Project(): BelongsTo
-    {
-        return $this->belongsTo(Project::class, 'material_id');
-    }
 }

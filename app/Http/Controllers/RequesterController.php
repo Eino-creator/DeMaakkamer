@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Material;
 
 class RequesterController extends Controller
 {
     public function index()
     {
-        return inertia('RequesterDashboard');
+        $materials = Material::all();
+        return inertia('RequesterDashboard')->with(
+            'materials', $materials
+        );
     }
 }

@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Project;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
+use App\Models\Project;
 
 class ProjectController extends Controller
 {
@@ -31,10 +31,11 @@ class ProjectController extends Controller
     {
         $validated = $request->validated();
 
-       Project::create([
+        Project::create([
             'name' => $validated['name'],
             'measurements' => $validated['measurements'],
             'requester_id' => $request->user()->id,
+            'material_id' => $validated['material_id'],
         ]);
 
         return back()->with('success', 'Project aanvraag verstuurd.');

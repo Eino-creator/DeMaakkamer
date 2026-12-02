@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->text('measurements');
-            $table->text('material_id')->nullable();
+            $table->foreignId('material_id')->constrained('materials');
             $table->boolean('project_accepted')->default(false);
             $table->foreignId('requester_id')->constrained('users');
             $table->foreignId('contractor_id')->nullable()->constrained('users');
