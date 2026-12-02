@@ -1,14 +1,23 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ContractorController;
+use App\Http\Controllers\RequesterController;
+use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
 
-Route::middleware(['auth'])->group(function () {
-    Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+Route::middleware(['auth', 'redirect.role'])->group(function () {
+    Route::get('/dashboard', function () {
+        // Dit gaat niks doen omdat de middleware redirect.role de gebruiker al naar de juiste dashboard route stuurt.
+    })->name('dashboard');
 });
 
-Route::get('/admin', [AdminController::class, 'index'])->name('admin');
+Route::middleware(['auth'])->group(function () {
+    Route::get('/admin', [AdminController::class, 'index'])->name('admin')->middleware(['admin']);
+    Route::get('/contractor', [ContractorController::class, 'index'])->name('contractor')->middleware(['contractor']);
+    Route::get('/requester', [RequesterController::class, 'index'])->name('requester')->middleware(['requester']);
+});
+
 
 require __DIR__.'/settings.php';

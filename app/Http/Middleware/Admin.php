@@ -15,6 +15,9 @@ class Admin
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if ($request->user()->role != 2) {
+            abort(403, 'Unauthorized');
+        }
         return $next($request);
     }
 }

@@ -15,6 +15,9 @@ class Requester
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if ($request->user()->role != 0) {
+            abort(403, 'Unauthorized');
+        }
         return $next($request);
     }
 }

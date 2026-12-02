@@ -15,6 +15,9 @@ class Contractor
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if ($request->user()->role != 1) {
+            abort(403, 'Unauthorized');
+        }
         return $next($request);
     }
 }

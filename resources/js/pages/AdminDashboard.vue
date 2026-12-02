@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import PlaceholderPattern from '@/components/PlaceholderPattern.vue';
-import { dashboard } from '@/routes';
+import { admin } from '@/routes';
 
 defineOptions({
     layout: {
         breadcrumbs: [
             {
                 title: 'Admin Dashboard',
-                href: dashboard(),
+                href: admin(),
             },
         ],
     },

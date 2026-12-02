@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import PlaceholderPattern from '@/components/PlaceholderPattern.vue';
-import { dashboard } from '@/routes';
+import { contractor } from '@/routes';
 
 defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Admin Dashboard',
-                href: dashboard(),
+                title: 'Printwerker Dashboard',
+                href: contractor(),
             },
         ],
     },
@@ -16,7 +16,7 @@ defineOptions({
 </script>
 
 <template>
-    <Head title="Admin Dashboard" />
+    <Head title="Printwerker Dashboard" />
 
     <div
         class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
