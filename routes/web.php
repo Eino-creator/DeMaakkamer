@@ -22,6 +22,7 @@ Route::middleware(['auth'])->group(function () {
 });
 
 Route::middleware(['auth', 'requester'])->post('/projects', [ProjectController::class, 'store'])->name('projects.store');
+Route::middleware(['auth', 'contractor'])->patch('/projects/{project}/accept', [ProjectController::class, 'accept'])->name('projects.accept');
 Route::middleware(['auth', 'admin'])->post('/materials', [MaterialController::class, 'store'])->name('materials.store');
 
 

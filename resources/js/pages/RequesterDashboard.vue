@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, useForm } from '@inertiajs/vue3';
+import {Head, useForm} from '@inertiajs/vue3';
 import {
     Field,
     FieldDescription,
@@ -23,7 +23,7 @@ interface Material {
     name: string;
 }
 
-const { materials } = defineProps<{ materials: Material[] }>();
+const {materials} = defineProps<{ materials: Material[] }>();
 
 const form = useForm({
     name: '',
@@ -63,7 +63,8 @@ defineOptions({
                 <FieldLabel for="project-name" class="text-sm font-medium leading-6 text-gray-900">
                     Project naam
                 </FieldLabel>
-                <Input id="project-name" v-model="form.name" name="name" type="text" placeholder="Voer projectnaam in" required/>
+                <Input id="project-name" v-model="form.name" name="name" type="text" placeholder="Voer projectnaam in"
+                       required/>
                 <FieldLabel for="measurements" class="text-sm font-medium leading-6 text-gray-900">
                     Afmetingen
                 </FieldLabel>

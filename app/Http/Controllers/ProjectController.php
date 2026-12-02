@@ -41,6 +41,17 @@ class ProjectController extends Controller
         return back()->with('success', 'Project aanvraag verstuurd.');
     }
 
+    public function accept(Project $project)
+    {
+
+        $project->update([
+            'project_accepted' => true,
+            'contractor_id' => auth()->user()->id,
+        ]);
+
+        return back()->with('success', 'Project geaccepteerd.');
+    }
+
     /**
      * Display the specified resource.
      */
