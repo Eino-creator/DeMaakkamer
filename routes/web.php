@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContractorController;
+use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\RequesterController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,6 +19,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/contractor', [ContractorController::class, 'index'])->name('contractor')->middleware(['contractor']);
     Route::get('/requester', [RequesterController::class, 'index'])->name('requester')->middleware(['requester']);
 });
+
+Route::middleware(['auth', 'requester'])->post('/projects', [ProjectController::class, 'store'])->name('projects.store');
 
 
 require __DIR__.'/settings.php';
