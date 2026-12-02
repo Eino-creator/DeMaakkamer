@@ -31,7 +31,7 @@ class ProjectController extends Controller
     {
         $validated = $request->validated();
 
-        $project = Project::create([
+       Project::create([
             'name' => $validated['name'],
             'measurements' => $validated['measurements'],
             'requester_id' => $request->user()->id,

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
-import PlaceholderPattern from '@/components/PlaceholderPattern.vue';
 import { contractor } from '@/routes';
+import {Card} from "@/components/ui/card";
 
 defineOptions({
     layout: {
@@ -13,6 +13,16 @@ defineOptions({
         ],
     },
 });
+
+interface Project {
+    id: number;
+    name: string;
+    measurements: string;
+    material_id: number | null;
+}
+
+const { projects } = defineProps<{ projects: Project[] }>();
+
 </script>
 
 <template>
@@ -22,51 +32,11 @@ defineOptions({
         class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
     >
         <div class="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70"
-            >
-                <PlaceholderPattern />
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70"
-            >
-                <PlaceholderPattern />
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70"
-            >
-                <PlaceholderPattern />
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70"
-            >
-                <PlaceholderPattern />
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70"
-            >
-                <PlaceholderPattern />
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70"
-            >
-                <PlaceholderPattern />
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70"
-            >
-                <PlaceholderPattern />
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70"
-            >
-                <PlaceholderPattern />
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70"
-            >
-                <PlaceholderPattern />
-            </div>
+               <Card v-for="project in projects" :key="project.id" class="w-full">
+                   <h3 class="text-lg font-semibold">Naam: {{ project.name }}</h3>
+                   <p class="text-sm text-gray-600">Afmetingen: {{ project.measurements }}</p>
+                   <p class="text-sm text-gray-600">Materiaal: {{ project.material_id }}</p>
+               </Card>
         </div>
     </div>
 </template>

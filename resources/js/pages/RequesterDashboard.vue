@@ -21,7 +21,7 @@ import {Button} from "@/components/ui/button";
 const form = useForm({
     name: '',
     measurements: '',
-    material: '',
+    material_id: '',
 });
 
 function submit() {
@@ -53,10 +53,10 @@ defineOptions({
             <Field>
                 <FieldTitle>Project aanvragen</FieldTitle>
                 <FieldDescription>Hier kan je de data aangeven van jouw project.</FieldDescription>
-                <FieldLabel for="name" class="text-sm font-medium leading-6 text-gray-900">
+                <FieldLabel for="project-name" class="text-sm font-medium leading-6 text-gray-900">
                     Project naam
                 </FieldLabel>
-                <Input id="name" v-model="form.name" name="name" type="text" placeholder="Voer projectnaam in" required/>
+                <Input id="project-name" v-model="form.name" name="name" type="text" placeholder="Voer projectnaam in" required/>
                 <FieldLabel for="measurements" class="text-sm font-medium leading-6 text-gray-900">
                     Afmetingen
                 </FieldLabel>
@@ -68,10 +68,10 @@ defineOptions({
                     :rows="3"
                     required
                 />
-                <FieldLabel for="material_id" class="text-sm font-medium leading-6 text-gray-900">
+                <FieldLabel for="material" class="text-sm font-medium leading-6 text-gray-900">
                     Materiaal
                 </FieldLabel>
-                <Select v-model="form.material">
+                <Select v-model="form.material_id" name="material" required>
                     <SelectTrigger>
                         <SelectValue placeholder="Selecteer materiaal"/>
                     </SelectTrigger>
