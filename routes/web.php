@@ -18,6 +18,7 @@ Route::middleware(['auth', 'redirect.role'])->group(function () {
 Route::middleware(['auth'])->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])->name('admin')->middleware(['admin']);
     Route::get('/contractor', [ContractorController::class, 'index'])->name('contractor')->middleware(['contractor']);
+    Route::get('/contractor/projects', [ContractorController::class, 'projects'])->name('contractorProjects')->middleware(['contractor']);
     Route::get('/requester', [RequesterController::class, 'index'])->name('requester')->middleware(['requester']);
 });
 

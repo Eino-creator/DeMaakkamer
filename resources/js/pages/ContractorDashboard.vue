@@ -36,6 +36,8 @@ function submit(id: number) {
     });
 }
 
+
+
 </script>
 
 <template>

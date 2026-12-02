@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import {Link, usePage} from '@inertiajs/vue3';
 import { LayoutGrid } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavMain from '@/components/NavMain.vue';
@@ -13,8 +13,13 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
+import {contractorProjects, dashboard} from '@/routes';
 import type { NavItem } from '@/types';
+import {computed} from "vue";
+
+const page = usePage();
+
+const user = computed(() => page.props.auth.user);
 
 const mainNavItems: NavItem[] = [
     {
@@ -22,6 +27,13 @@ const mainNavItems: NavItem[] = [
         href: dashboard(),
         icon: LayoutGrid,
     },
+    ...(user.value?.role === 1
+        ? [{
+            title: 'Projecten',
+            href: contractorProjects(),
+            icon: LayoutGrid,
+        }]
+        : []),
 ];
 </script>
 
