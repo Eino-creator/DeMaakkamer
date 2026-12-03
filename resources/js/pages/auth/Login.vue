@@ -13,8 +13,8 @@ import { store } from '@/routes/login';
 
 defineOptions({
     layout: {
-        title: 'Log in to your account',
-        description: 'Enter your email and password below to log in',
+        title: 'Log in',
+        description: 'Voer je gegevens hieronder in om in te loggen op je account.',
     },
 });
 
@@ -42,7 +42,7 @@ defineProps<{
     >
         <div class="grid gap-6">
             <div class="grid gap-2">
-                <Label for="email">Email address</Label>
+                <Label for="email">Email adres</Label>
                 <Input
                     id="email"
                     type="email"
@@ -51,7 +51,7 @@ defineProps<{
                     v-focus
                     :tabindex="1"
                     autocomplete="email"
-                    placeholder="email@example.com"
+                    placeholder="email@voorbeeld.com"
                 />
                 <InputError :message="errors.email" />
             </div>
@@ -63,16 +63,9 @@ defineProps<{
                     required
                     :tabindex="2"
                     autocomplete="current-password"
-                    placeholder="Password"
+                    placeholder="Wachtwoord"
                 />
                 <InputError :message="errors.password" />
-            </div>
-
-            <div class="flex items-center justify-between">
-                <Label for="remember" class="flex items-center space-x-3">
-                    <Checkbox id="remember" name="remember" :tabindex="3" />
-                    <span>Remember me</span>
-                </Label>
             </div>
 
             <Button
@@ -88,8 +81,8 @@ defineProps<{
         </div>
 
         <div class="text-center text-sm text-muted-foreground">
-            Don't have an account?
-            <TextLink :href="register()" :tabindex="5">Sign up</TextLink>
+            Heb je geen account?
+            <TextLink :href="register()" :tabindex="5">Registreer</TextLink>
         </div>
     </Form>
 </template>

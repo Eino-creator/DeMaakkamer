@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreMessageRequest;
 use App\Http\Requests\StoreProjectRequest;
-use App\Http\Requests\UpdateProjectRequest;
+use App\Models\Message;
 use App\Models\Project;
 
 class ProjectController extends Controller
@@ -49,38 +50,41 @@ class ProjectController extends Controller
             'contractor_id' => auth()->user()->id,
         ]);
 
+        Message::create([
+            'message' => 'Uw project is geaccepteerd door '.auth()->user()->name,
+            'sender_id' => auth()->user()->id,
+            'receiver_id' => $project->requester_id,
+            'project_id' => $project->id,
+            'sent_at' => now(),
+        ]);
+
         return back()->with('success', 'Project geaccepteerd.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Project $project)
+    public function chat(Project $project)
     {
-        //
+        $messages = Message::with('sender', 'receiver')->where('project_id', $project->id)->get();
+
+        $project = Project::with('requester', 'contractor', 'material')->findOrFail($project->id);
+
+        return inertia('ProjectChat')->with([
+            'project' => $project,
+            'messages' => $messages,
+        ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Project $project)
+    public function sendMessage(Project $project, StoreMessageRequest $request)
     {
-        //
-    }
+        $validated = $request->validated();
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateProjectRequest $request, Project $project)
-    {
-        //
-    }
+        Message::create([
+            'message' => $validated['message'],
+            'sender_id' => auth()->user()->id,
+            'receiver_id' => $project->requester_id === auth()->user()->id ? $project->contractor_id : $project->requester_id,
+            'project_id' => $project->id,
+            'sent_at' => now(),
+        ]);
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Project $project)
-    {
-        //
+        return back()->with('success', 'Bericht verstuurd.');
     }
 }

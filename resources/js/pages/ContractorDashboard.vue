@@ -8,7 +8,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Printwerker Dashboard',
+                title: 'Printer Dashboard',
                 href: contractor(),
             },
         ],
@@ -30,7 +30,6 @@ const form = useForm({
 
 
 function submit(id: number) {
-    console.log('submit', form);
     form.patch('/projects/' + id + '/accept', {
         preserveScroll: true,
     });
@@ -41,7 +40,7 @@ function submit(id: number) {
 </script>
 
 <template>
-    <Head title="Printwerker Dashboard"/>
+    <Head title="Printer Dashboard"/>
 
     <div
         class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
