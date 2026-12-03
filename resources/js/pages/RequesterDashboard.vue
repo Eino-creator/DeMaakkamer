@@ -35,9 +35,6 @@ interface Project {
 const { materials = [], projects = [] } =
     defineProps<{ materials?: Material[]; projects?: Project[] }>();
 
-console.log('Projects:', projects);
-
-
 
 const form = useForm({
     name: '',

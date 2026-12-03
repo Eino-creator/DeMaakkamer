@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import {Head, useForm} from '@inertiajs/vue3';
+import {Head, useForm, usePage} from '@inertiajs/vue3';
 import {dashboard} from "@/routes";
 import {Field, FieldDescription, FieldLabel, FieldTitle} from "@/components/ui/field";
 import {Textarea} from "@/components/ui/textarea";
 import {Button} from "@/components/ui/button";
+import {computed} from "vue";
+import {Input} from "@/components/ui/input";
+import {ButtonGroup} from "@/components/ui/button-group";
 
 defineOptions({
     layout: {
@@ -15,6 +18,10 @@ defineOptions({
         ],
     },
 });
+
+const page = usePage();
+
+const user = computed(() => page.props.auth.user);
 
 interface Project {
     id: number;
@@ -78,9 +85,27 @@ function formatDate(value: string) {
     <div
         class="flex h-full w-full flex-col gap-4 overflow-x-auto rounded-xl p-4"
     >
+        <div class="flex items-center justify-between">
+            <FieldTitle>Project Berichten</FieldTitle>
+            <ButtonGroup v-if="user.role === 1">
+                <Input placeholder="price">
+
+                </Input>
+                <Button>
+                    accept
+                </Button>
+            </ButtonGroup>
+            <ButtonGroup v-else>
+                <Button class="bg-white text-black border border-gray-300 hover:bg-gray-300">
+                    € 35,67
+                </Button>
+                <Button>
+                    accept
+                </Button>
+            </ButtonGroup>
+        </div>
         <form @submit.prevent="submit">
             <Field>
-                <FieldTitle>Project Berichten</FieldTitle>
                 <FieldDescription>Hier kan je de berichten versturen voor jouw project.</FieldDescription>
 
                 <Textarea

@@ -2,20 +2,11 @@
 import { Head, useForm } from '@inertiajs/vue3';
 import {
     Field,
-    FieldDescription,
     FieldLabel,
     FieldTitle,
 } from '@/components/ui/field'
 import {requester} from '@/routes';
 import {Input} from "@/components/ui/input";
-import {Textarea} from "@/components/ui/textarea";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@/components/ui/select'
 import {Button} from "@/components/ui/button";
 
 const form = useForm({
