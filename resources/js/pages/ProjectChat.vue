@@ -58,12 +58,23 @@ interface Message {
 
 const {project, messages} = defineProps<{ project: Project, messages: Message[] }>();
 
-const form = useForm({
+const messageForm = useForm({
     message: '',
 });
 
-function submit() {
-    form.post('/projects/' + project.id + '/send-message',
+const costForm = useForm({
+    cost: '',
+});
+
+function submitMessage() {
+    messageForm.post('/projects/' + project.id + '/send-message',
+        {
+            preserveScroll: true,
+        });
+}
+
+function submitCost() {
+    costForm.post('/projects/' + project.id + '/send-cost',
         {
             preserveScroll: true,
         });
@@ -87,37 +98,40 @@ function formatDate(value: string) {
     >
         <div class="flex items-center justify-between">
             <FieldTitle>Project Berichten</FieldTitle>
-            <ButtonGroup v-if="user.role === 1">
-                <Input placeholder="price">
-
-                </Input>
-                <Button>
-                    accept
-                </Button>
-            </ButtonGroup>
-            <ButtonGroup v-else>
-                <Button class="bg-white text-black border border-gray-300 hover:bg-gray-300">
-                    € 35,67
-                </Button>
-                <Button>
-                    accept
-                </Button>
-            </ButtonGroup>
+            <form v-if="user.role === 1" @submit.prevent="submitCost">
+                <ButtonGroup>
+                    <Input id="project-price" v-model="costForm.cost" name="price" type="text"
+                           placeholder="Voer prijs in" required/>
+                    <Button type="submit" :disabled="costForm.processing">
+                        {{ costForm.processing ? 'Bezig...' : 'Verzend' }}
+                    </Button>
+                </ButtonGroup>
+            </form>
+            <form v-else>
+                <ButtonGroup>
+                    <Button class="bg-white text-black border border-gray-300 hover:bg-gray-300">
+                        € 35,67
+                    </Button>
+                    <Button type="submit">
+                        accept
+                    </Button>
+                </ButtonGroup>
+            </form>
         </div>
-        <form @submit.prevent="submit">
+        <form @submit.prevent="submitMessage">
             <Field>
                 <FieldDescription>Hier kan je de berichten versturen voor jouw project.</FieldDescription>
 
                 <Textarea
                     id="message"
-                    v-model="form.message"
+                    v-model="messageForm.message"
                     name="message"
                     placeholder="Voer bericht in"
                     :rows="3"
                     required
                 />
-                <Button class="mt-4" type="submit" :disabled="form.processing">
-                    {{ form.processing ? 'Bezig...' : 'Verstuur Bericht' }}
+                <Button class="mt-4" type="submit" :disabled="messageForm.processing">
+                    {{ messageForm.processing ? 'Bezig...' : 'Verstuur Bericht' }}
                 </Button>
             </Field>
         </form>

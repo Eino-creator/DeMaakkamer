@@ -29,6 +29,7 @@ Route::middleware(['auth', 'admin'])->post('/materials', [MaterialController::cl
 Route::middleware(['auth'])->get('/projects/{project}/chat', [ProjectController::class, 'chat'])->name('projects.chat');
 
 Route::middleware(['auth'])->post('/projects/{project}/send-message', [ProjectController::class, 'sendMessage'])->name('projects.sendMessage');
+Route::middleware(['auth', 'contractor'])->post('/projects/{project}/send-cost', [ProjectController::class, 'sendCost'])->name('projects.sendCost');
 
 
 require __DIR__.'/settings.php';
