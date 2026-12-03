@@ -8,7 +8,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Printwerker Dashboard',
+                title: 'Printer Dashboard',
                 href: contractor(),
             },
         ],
@@ -40,7 +40,7 @@ function submit(id: number) {
 </script>
 
 <template>
-    <Head title="Printwerker Dashboard"/>
+    <Head title="Printer Dashboard"/>
 
     <div
         class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"

@@ -55,8 +55,6 @@ const form = useForm({
     message: '',
 });
 
-console.log('Project:', messages);
-
 function submit() {
     form.post('/projects/' + project.id + '/send-message',
         {
