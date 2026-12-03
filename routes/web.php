@@ -26,7 +26,9 @@ Route::middleware(['auth', 'requester'])->post('/projects', [ProjectController::
 Route::middleware(['auth', 'contractor'])->patch('/projects/{project}/accept', [ProjectController::class, 'accept'])->name('projects.accept');
 Route::middleware(['auth', 'admin'])->post('/materials', [MaterialController::class, 'store'])->name('materials.store');
 
-Route::middleware(['auth', 'requester'])->get('/projects/{project}/chat', [ProjectController::class, 'chat'])->name('projects.chat');
+Route::middleware(['auth'])->get('/projects/{project}/chat', [ProjectController::class, 'chat'])->name('projects.chat');
+
+Route::middleware(['auth'])->post('/projects/{project}/send-message', [ProjectController::class, 'sendMessage'])->name('projects.sendMessage');
 
 
 require __DIR__.'/settings.php';

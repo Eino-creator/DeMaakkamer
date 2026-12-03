@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreMessageRequest;
 use App\Http\Requests\StoreProjectRequest;
-use App\Http\Requests\UpdateProjectRequest;
 use App\Models\Message;
 use App\Models\Project;
 
@@ -65,9 +65,26 @@ class ProjectController extends Controller
     {
         $messages = Message::with('sender', 'receiver')->where('project_id', $project->id)->get();
 
+        $project = Project::with('requester', 'contractor', 'material')->findOrFail($project->id);
+
         return inertia('ProjectChat')->with([
             'project' => $project,
             'messages' => $messages,
         ]);
+    }
+
+    public function sendMessage(Project $project, StoreMessageRequest $request)
+    {
+        $validated = $request->validated();
+
+        Message::create([
+            'message' => $validated['message'],
+            'sender_id' => auth()->user()->id,
+            'receiver_id' => $project->requester_id === auth()->user()->id ? $project->contractor_id : $project->requester_id,
+            'project_id' => $project->id,
+            'sent_at' => now(),
+        ]);
+
+        return back()->with('success', 'Bericht verstuurd.');
     }
 }
