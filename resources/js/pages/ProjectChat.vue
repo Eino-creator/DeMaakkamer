@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import {Head, useForm, usePage} from '@inertiajs/vue3';
 import {dashboard} from "@/routes";
-import {Field, FieldDescription, FieldLabel, FieldTitle} from "@/components/ui/field";
+import {Field, FieldDescription, FieldTitle} from "@/components/ui/field";
 import {Textarea} from "@/components/ui/textarea";
 import {Button} from "@/components/ui/button";
-import {computed} from "vue";
+import {computed, ref} from "vue";
 import {Input} from "@/components/ui/input";
 import {ButtonGroup} from "@/components/ui/button-group";
+import {Attachment, AttachmentContent, AttachmentMedia, AttachmentTitle} from "@/components/ui/attachment";
+import {FileTextIcon} from '@lucide/vue'
 
 defineOptions({
     layout: {
@@ -22,6 +24,8 @@ defineOptions({
 const page = usePage();
 
 const user = computed(() => page.props.auth.user);
+
+const fileInput = ref<HTMLInputElement | null>(null);
 
 interface Project {
     id: number;
@@ -69,6 +73,10 @@ const costForm = useForm({
     cost: '',
 });
 
+const fileForm = useForm<{ file: File | null }>({
+    file: null,
+});
+
 function submitMessage() {
     messageForm.post('/projects/' + project.id + '/send-message',
         {
@@ -98,6 +106,18 @@ function formatDate(value: string) {
     });
 }
 
+function handleFileChange(event: Event) {
+    const input = event.target as HTMLInputElement;
+    fileForm.file = input.files?.[0] ?? null;
+}
+function uploadFile() {
+    if (!fileForm.file) return;
+
+    fileForm.post('/projects/' + project.id + '/upload-file', {
+        forceFormData: true,
+        onSuccess: () => fileForm.reset(),
+    });
+}
 </script>
 
 <template>
@@ -125,6 +145,18 @@ function formatDate(value: string) {
                     </Button>
                     <Button type="submit">
                         accept
+                    </Button>
+                </ButtonGroup>
+            </form>
+            <form v-if="user.role === 0 && project.cost_accepted" @submit.prevent="uploadFile">
+                <ButtonGroup>
+                    <Input
+                        type="file"
+                        class="border border-gray-300"
+                        @change="handleFileChange"
+                    />
+                    <Button type="submit">
+                        Voeg Bestand toe
                     </Button>
                 </ButtonGroup>
             </form>

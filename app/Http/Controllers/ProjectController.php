@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreMessageRequest;
 use App\Http\Requests\StoreProjectRequest;
 use App\Models\Message;
+use App\Models\PrintFile;
 use App\Models\Project;
 
 class ProjectController extends Controller
@@ -131,5 +132,27 @@ class ProjectController extends Controller
         ]);
 
         return back()->with('success', 'Prijsvoorstel geaccepteerd.');
+    }
+
+    public function uploadFile(Project $project)
+    {
+        $validated = request()->validate([
+            'file' => ['required', 'file'],
+        ]);
+
+        $file = $validated['file'];
+        $path = $file->store('print_files');
+
+        PrintFile::create([
+            'name' => $file->getClientOriginalName(),
+            'type' => $file->getClientMimeType(),
+            'uploaded_at' => now(),
+            'size' => $file->getSize(),
+            'path' => $path,
+            'project_id' => $project->id,
+            'uploader_id' => auth()->user()->id,
+        ]);
+
+        return back()->with('success', 'Bestand geüpload.');
     }
 }
