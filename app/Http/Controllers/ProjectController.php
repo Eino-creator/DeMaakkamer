@@ -115,4 +115,21 @@ class ProjectController extends Controller
 
         return back()->with('success', 'Prijsvoorstel verstuurd.');
     }
+
+    public function acceptCost(Project $project)
+    {
+        $project->update([
+            'cost_accepted' => true,
+        ]);
+
+        Message::create([
+            'message' => auth()->user()->name.' heeft het prijsvoorstel van €'.$project->cost.' geaccepteerd.',
+            'sender_id' => auth()->user()->id,
+            'receiver_id' => $project->contractor_id,
+            'project_id' => $project->id,
+            'sent_at' => now(),
+        ]);
+
+        return back()->with('success', 'Prijsvoorstel geaccepteerd.');
+    }
 }

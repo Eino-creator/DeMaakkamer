@@ -28,6 +28,9 @@ interface Project {
     name: string;
     measurements: string;
     material_id: number | null;
+    cost: number | null;
+    project_accepted: boolean;
+    cost_accepted: boolean;
 }
 
 interface Message {
@@ -80,6 +83,13 @@ function submitCost() {
         });
 }
 
+function acceptCost() {
+    costForm.post('/projects/' + project.id + '/accept-cost',
+        {
+            preserveScroll: true,
+        });
+}
+
 function formatDate(value: string) {
     return new Date(value).toLocaleString('nl-NL', {
         dateStyle: 'short',
@@ -98,7 +108,7 @@ function formatDate(value: string) {
     >
         <div class="flex items-center justify-between">
             <FieldTitle>Project Berichten</FieldTitle>
-            <form v-if="user.role === 1" @submit.prevent="submitCost">
+            <form v-if="user.role === 1 && !project.cost_accepted" @submit.prevent="submitCost">
                 <ButtonGroup>
                     <Input id="project-price" v-model="costForm.cost" name="price" type="text"
                            placeholder="Voer prijs in" required/>
@@ -107,10 +117,11 @@ function formatDate(value: string) {
                     </Button>
                 </ButtonGroup>
             </form>
-            <form v-else>
+            <form v-else-if="user.role === 0 && !project.cost_accepted" @submit.prevent="acceptCost">
                 <ButtonGroup>
-                    <Button class="bg-white text-black border border-gray-300 hover:bg-gray-300">
-                        € 35,67
+                    <Button class="bg-white text-black border border-gray-300 hover:bg-gray-300" type="submit"
+                            :disabled="costForm.processing">
+                        {{ project.cost }}
                     </Button>
                     <Button type="submit">
                         accept
