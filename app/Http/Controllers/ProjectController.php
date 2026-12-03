@@ -87,4 +87,49 @@ class ProjectController extends Controller
 
         return back()->with('success', 'Bericht verstuurd.');
     }
+
+    public function sendCost(Project $project)
+    {
+
+        $validated = request()->validate([
+            'cost' => ['required', 'regex:/^\d+([.,]\d{1,2})?$/'],
+        ]);
+
+        $validated['cost'] = str_replace(',', '.', $validated['cost']);
+
+        if (! is_numeric($validated['cost'])) {
+            return back()->withErrors(['cost' => 'Ongeldige prijs.']);
+        }
+
+        $project->update([
+            'cost' => $validated['cost'],
+        ]);
+
+        Message::create([
+            'message' => auth()->user()->name.' heeft een prijsvoorstel gedaan van €'.$validated['cost'],
+            'sender_id' => auth()->user()->id,
+            'receiver_id' => $project->requester_id,
+            'project_id' => $project->id,
+            'sent_at' => now(),
+        ]);
+
+        return back()->with('success', 'Prijsvoorstel verstuurd.');
+    }
+
+    public function acceptCost(Project $project)
+    {
+        $project->update([
+            'cost_accepted' => true,
+        ]);
+
+        Message::create([
+            'message' => auth()->user()->name.' heeft het prijsvoorstel van €'.$project->cost.' geaccepteerd.',
+            'sender_id' => auth()->user()->id,
+            'receiver_id' => $project->contractor_id,
+            'project_id' => $project->id,
+            'sent_at' => now(),
+        ]);
+
+        return back()->with('success', 'Prijsvoorstel geaccepteerd.');
+    }
 }
