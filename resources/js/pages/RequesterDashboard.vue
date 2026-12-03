@@ -17,13 +17,27 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 import {Button} from "@/components/ui/button";
+import {Card} from "@/components/ui/card";
+import { router } from '@inertiajs/vue3';
 
 interface Material {
     id: number;
     name: string;
 }
 
-const {materials} = defineProps<{ materials: Material[] }>();
+interface Project {
+    id: number;
+    name: string;
+    measurements: string;
+    material_id: number | null;
+}
+
+const { materials = [], projects = [] } =
+    defineProps<{ materials?: Material[]; projects?: Project[] }>();
+
+console.log('Projects:', projects);
+
+
 
 const form = useForm({
     name: '',
@@ -33,6 +47,12 @@ const form = useForm({
 
 function submit() {
     form.post('/projects', {
+        preserveScroll: true,
+    });
+}
+
+function showProject(project: Project) {
+    router.get(`/projects/${project.id}/chat`, {
         preserveScroll: true,
     });
 }
@@ -94,5 +114,17 @@ defineOptions({
                 </Button>
             </Field>
         </form>
+        <div
+            class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
+        >
+            <div class="grid auto-rows-min gap-4 md:grid-cols-3">
+                <Card v-for="project in projects" :key="project.id" class="w-full">
+                    <h3 class="text-lg font-semibold">Naam: {{ project.name }}</h3>
+                    <p class="text-sm text-gray-600">Afmetingen: {{ project.measurements }}</p>
+<!--                    <p class="text-sm text-gray-600">Materiaal: {{ project.material_id }}</p>-->
+                    <Button class="mt-4" type="button" @click="showProject(project)">Bekijken</Button>
+                </Card>
+            </div>
+        </div>
     </div>
 </template>

@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import {Head, useForm} from '@inertiajs/vue3';
+import {Head} from '@inertiajs/vue3';
 import {contractor} from '@/routes';
 import {Card} from "@/components/ui/card";
-import {Button} from "@/components/ui/button";
 
 defineOptions({
     layout: {
@@ -28,7 +27,7 @@ const {projects} = defineProps<{ projects: Project[] }>();
 </script>
 
 <template>
-    <Head title="Printwerker Dashboard"/>
+    <Head title="Printwerker Projecten"/>
 
     <div
         class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"

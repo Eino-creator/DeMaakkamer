@@ -26,5 +26,7 @@ Route::middleware(['auth', 'requester'])->post('/projects', [ProjectController::
 Route::middleware(['auth', 'contractor'])->patch('/projects/{project}/accept', [ProjectController::class, 'accept'])->name('projects.accept');
 Route::middleware(['auth', 'admin'])->post('/materials', [MaterialController::class, 'store'])->name('materials.store');
 
+Route::middleware(['auth', 'requester'])->get('/projects/{project}/chat', [ProjectController::class, 'chat'])->name('projects.chat');
+
 
 require __DIR__.'/settings.php';

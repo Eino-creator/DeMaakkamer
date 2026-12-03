@@ -30,7 +30,6 @@ const form = useForm({
 
 
 function submit(id: number) {
-    console.log('submit', form);
     form.patch('/projects/' + id + '/accept', {
         preserveScroll: true,
     });
