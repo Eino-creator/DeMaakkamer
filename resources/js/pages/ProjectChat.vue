@@ -139,10 +139,19 @@ function downloadFile(fileId: number) {
 function downloadInvoice() {
     window.location.href = `/projects/${project.id}/invoice`;
 }
+
+function viewContractor() {
+    window.location.href = `/users/${project.contractor_id}/profile`
+}
 </script>
 
 <template>
     <Head title="Project"/>
+    <div v-if="project.project_accepted || user.role === 1" class="flex w-full flex-row rounded-xl p-4">
+        <Button @click="viewContractor" >
+            Bekijk Printer Profiel
+        </Button>
+    </div>
 
     <div
         class="flex h-full w-full flex-col gap-4 overflow-x-auto rounded-xl p-4"
