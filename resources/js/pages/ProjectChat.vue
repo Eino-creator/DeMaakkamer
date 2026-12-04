@@ -4,8 +4,9 @@ import {dashboard} from "@/routes";
 import {Field, FieldDescription, FieldTitle} from "@/components/ui/field";
 import {Textarea} from "@/components/ui/textarea";
 import {Button} from "@/components/ui/button";
-import {computed, ref} from "vue";
+import {computed} from "vue";
 import {Input} from "@/components/ui/input";
+import InputError from '@/components/InputError.vue';
 import {ButtonGroup} from "@/components/ui/button-group";
 import {Attachment, AttachmentContent, AttachmentMedia, AttachmentTitle} from "@/components/ui/attachment";
 import {FileTextIcon} from '@lucide/vue'
@@ -24,8 +25,6 @@ defineOptions({
 const page = usePage();
 
 const user = computed(() => page.props.auth.user);
-
-const fileInput = ref<HTMLInputElement | null>(null);
 
 interface Project {
     id: number;
@@ -63,7 +62,20 @@ interface Message {
     };
 }
 
-const {project, messages} = defineProps<{ project: Project, messages: Message[] }>();
+interface PrintFile {
+    id: number;
+    name: string;
+    type: string;
+    size: number;
+    path: string;
+    project_id: number;
+    uploader_id: number;
+    uploaded_at: string;
+    created_at: string;
+    updated_at: string;
+}
+
+const {project, messages, print_file } = defineProps<{ project: Project, messages: Message[], print_file: PrintFile[] }>();
 
 const messageForm = useForm({
     message: '',
@@ -110,6 +122,7 @@ function handleFileChange(event: Event) {
     const input = event.target as HTMLInputElement;
     fileForm.file = input.files?.[0] ?? null;
 }
+
 function uploadFile() {
     if (!fileForm.file) return;
 
@@ -117,6 +130,10 @@ function uploadFile() {
         forceFormData: true,
         onSuccess: () => fileForm.reset(),
     });
+}
+
+function downloadFile(fileId: number) {
+    window.location.href = `/projects/${project.id}/download-file/${fileId}`;
 }
 </script>
 
@@ -150,16 +167,35 @@ function uploadFile() {
             </form>
             <form v-if="user.role === 0 && project.cost_accepted" @submit.prevent="uploadFile">
                 <ButtonGroup>
-                    <Input
-                        type="file"
-                        class="border border-gray-300"
-                        @change="handleFileChange"
-                    />
+                    <div>
+                        <Input
+                            type="file"
+                            accept=".obj,.stl,.3mf"
+                            class="border border-gray-300"
+                            @change="handleFileChange"
+                        />
+                        <InputError :message="fileForm.errors.file" />
+                    </div>
                     <Button type="submit">
                         Voeg Bestand toe
                     </Button>
                 </ButtonGroup>
             </form>
+            <Attachment
+                v-if="user.role === 1 && print_file"
+                v-for="file in print_file"
+                :key="file.id"
+                @click="downloadFile(file.id)"
+                class="cursor-pointer"
+                size="xs"
+            >
+                <AttachmentMedia>
+                    <FileTextIcon/>
+                </AttachmentMedia>
+                <AttachmentContent>
+                    <AttachmentTitle>{{ file.name }}</AttachmentTitle>
+                </AttachmentContent>
+            </Attachment>
         </div>
         <form @submit.prevent="submitMessage">
             <Field>

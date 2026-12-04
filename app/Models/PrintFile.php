@@ -5,6 +5,7 @@ namespace App\Models;
 use Database\Factories\PrintFileFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PrintFile extends Model
 {
@@ -20,4 +21,9 @@ class PrintFile extends Model
         'project_id',
         'uploaded_at',
     ];
+
+    public function project():  BelongsTo
+    {
+        return $this->belongsTo(Project::class);
+    }
 }

@@ -7,6 +7,9 @@ use App\Http\Requests\StoreProjectRequest;
 use App\Models\Message;
 use App\Models\PrintFile;
 use App\Models\Project;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rules\File;
+
 
 class ProjectController extends Controller
 {
@@ -68,9 +71,12 @@ class ProjectController extends Controller
 
         $project = Project::with('requester', 'contractor', 'material')->findOrFail($project->id);
 
+        $print_file = PrintFile::with('project')->where('project_id', $project->id)->get();
+
         return inertia('ProjectChat')->with([
             'project' => $project,
             'messages' => $messages,
+            'print_file' => $print_file,
         ]);
     }
 
@@ -137,7 +143,10 @@ class ProjectController extends Controller
     public function uploadFile(Project $project)
     {
         $validated = request()->validate([
-            'file' => ['required', 'file'],
+            'file' => ['required', File::types(['obj', 'stl', '3mf'])],
+        ], [
+            'file.required' => 'Selecteer een bestand om te uploaden.',
+            'file.types' => 'Het bestand moet van het type OBJ, STL of 3MF zijn.',
         ]);
 
         $file = $validated['file'];
@@ -154,5 +163,12 @@ class ProjectController extends Controller
         ]);
 
         return back()->with('success', 'Bestand geüpload.');
+    }
+
+    public function downloadFile(Project $project)
+    {
+        $print_file = PrintFile::with('project')->where('project_id', $project->id)->get();
+
+        return Storage::download($print_file[0]->path, $print_file[0]->name);
     }
 }
