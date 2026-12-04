@@ -22,8 +22,13 @@ class PrintFile extends Model
         'uploaded_at',
     ];
 
-    public function project():  BelongsTo
+    public function project(): BelongsTo
     {
-        return $this->belongsTo(Project::class);
+        return $this->belongsTo(Project::class, 'project_id');
+    }
+
+    public function uploader(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'uploader_id');
     }
 }

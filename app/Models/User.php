@@ -50,5 +50,28 @@ class User extends Authenticatable
         return $this->hasMany(ProfilePicture::class, 'user_id');
     }
 
+    public function requestedProjects(): HasMany
+    {
+        return $this->hasMany(Project::class, 'requester_id');
+    }
 
+    public function contractedProjects(): HasMany
+    {
+        return $this->hasMany(Project::class, 'contractor_id');
+    }
+
+    public function sentMessages(): HasMany
+    {
+        return $this->hasMany(Message::class, 'sender_id');
+    }
+
+    public function receivedMessages(): HasMany
+    {
+        return $this->hasMany(Message::class, 'receiver_id');
+    }
+
+    public function uploadedPrintFiles(): HasMany
+    {
+        return $this->hasMany(PrintFile::class, 'uploader_id');
+    }
 }
