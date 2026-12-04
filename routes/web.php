@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContractorController;
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\RequesterController;
@@ -34,6 +35,7 @@ Route::middleware(['auth', 'requester'])->post('/projects/{project}/accept-cost'
 
 Route::middleware(['auth', 'requester'])->post('/projects/{project}/upload-file', [ProjectController::class, 'uploadFile'])->name('projects.uploadFile');
 Route::middleware(['auth', 'contractor'])->get('/projects/{project}/download-file/{file}', [ProjectController::class, 'downloadFile'])->name('projects.downloadFile');
+Route::middleware(['auth'])->get('/projects/{project}/invoice', [InvoiceController::class, 'generateInvoice'])->name('projects.invoice');
 
 
 require __DIR__.'/settings.php';

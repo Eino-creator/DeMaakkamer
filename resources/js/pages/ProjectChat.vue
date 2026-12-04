@@ -135,6 +135,10 @@ function uploadFile() {
 function downloadFile(fileId: number) {
     window.location.href = `/projects/${project.id}/download-file/${fileId}`;
 }
+
+function downloadInvoice() {
+    window.location.href = `/projects/${project.id}/invoice`;
+}
 </script>
 
 <template>
@@ -220,6 +224,9 @@ function downloadFile(fileId: number) {
                 <p><strong>{{ message.sender.name }}:</strong> {{ message.message }}</p>
                 <p class="text-sm text-gray-500">{{ formatDate(message.created_at) }}</p>
             </div>
+            <Button v-if="project.cost_accepted" type="button" class="w-full mt-4" @click="downloadInvoice">
+                Download factuur
+            </Button>
         </div>
     </div>
 </template>
