@@ -31,6 +31,8 @@ interface Project {
     name: string;
     measurements: string;
     material_id: number | null;
+    requester_id: number;
+    contractor_id: number | null;
     cost: number | null;
     project_accepted: boolean;
     cost_accepted: boolean;
@@ -141,7 +143,8 @@ function downloadInvoice() {
 }
 
 function viewContractor() {
-    window.location.href = `/users/${project.contractor_id}/profile`
+    if (!project.contractor_id) return;
+    window.location.href = `/users/${project.contractor_id}/profile`;
 }
 </script>
 

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import {Head, useForm, usePage} from '@inertiajs/vue3';
 import {computed} from 'vue';
-import {Avatar, AvatarFallback} from '@/components/ui/avatar';
 import {Badge} from '@/components/ui/badge';
 import {Button} from '@/components/ui/button';
 import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card';
