@@ -32,5 +32,8 @@ Route::middleware(['auth'])->post('/projects/{project}/send-message', [ProjectCo
 Route::middleware(['auth', 'contractor'])->post('/projects/{project}/send-cost', [ProjectController::class, 'sendCost'])->name('projects.sendCost');
 Route::middleware(['auth', 'requester'])->post('/projects/{project}/accept-cost', [ProjectController::class, 'acceptCost'])->name('projects.acceptCost');
 
+Route::middleware(['auth', 'requester'])->post('/projects/{project}/upload-file', [ProjectController::class, 'uploadFile'])->name('projects.uploadFile');
+Route::middleware(['auth', 'contractor'])->get('/projects/{project}/download-file/{file}', [ProjectController::class, 'downloadFile'])->name('projects.downloadFile');
+
 
 require __DIR__.'/settings.php';

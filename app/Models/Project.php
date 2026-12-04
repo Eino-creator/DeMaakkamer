@@ -43,4 +43,9 @@ class Project extends Model
     {
         return $this->hasMany(Message::class, 'project_id');
     }
+
+    public function printFiles(): HasMany
+    {
+        return $this->hasMany(PrintFile::class, 'project_id');
+    }
 }
