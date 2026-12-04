@@ -31,6 +31,8 @@ interface Project {
     name: string;
     measurements: string;
     material_id: number | null;
+    requester_id: number;
+    contractor_id: number | null;
     cost: number | null;
     project_accepted: boolean;
     cost_accepted: boolean;
@@ -135,10 +137,24 @@ function uploadFile() {
 function downloadFile(fileId: number) {
     window.location.href = `/projects/${project.id}/download-file/${fileId}`;
 }
+
+function downloadInvoice() {
+    window.location.href = `/projects/${project.id}/invoice`;
+}
+
+function viewContractor() {
+    if (!project.contractor_id) return;
+    window.location.href = `/users/${project.contractor_id}/profile`;
+}
 </script>
 
 <template>
     <Head title="Project"/>
+    <div v-if="project.project_accepted || user.role === 1" class="flex w-full flex-row rounded-xl p-4">
+        <Button @click="viewContractor" >
+            Bekijk Printer Profiel
+        </Button>
+    </div>
 
     <div
         class="flex h-full w-full flex-col gap-4 overflow-x-auto rounded-xl p-4"
@@ -220,6 +236,9 @@ function downloadFile(fileId: number) {
                 <p><strong>{{ message.sender.name }}:</strong> {{ message.message }}</p>
                 <p class="text-sm text-gray-500">{{ formatDate(message.created_at) }}</p>
             </div>
+            <Button v-if="project.cost_accepted" type="button" class="w-full mt-4" @click="downloadInvoice">
+                Download factuur
+            </Button>
         </div>
     </div>
 </template>

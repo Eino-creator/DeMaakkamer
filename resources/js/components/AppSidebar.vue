@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {Link, usePage} from '@inertiajs/vue3';
-import { LayoutGrid } from '@lucide/vue';
+import {LayoutGrid} from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
@@ -14,8 +14,9 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import {contractorProjects, dashboard} from '@/routes';
-import type { NavItem } from '@/types';
+import type {NavItem} from '@/types';
 import {computed} from "vue";
+import {profile} from "@/routes/users";
 
 const page = usePage();
 
@@ -34,6 +35,13 @@ const mainNavItems: NavItem[] = [
             icon: LayoutGrid,
         }]
         : []),
+    ...(user.value?.role === 1
+        ? [{
+            title: 'Profiel',
+            href: profile(user.value?.id),
+            icon: LayoutGrid,
+        }]
+        : []),
 ];
 </script>
 
@@ -44,7 +52,7 @@ const mainNavItems: NavItem[] = [
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" as-child>
                         <Link :href="dashboard()">
-                            <AppLogo />
+                            <AppLogo/>
                         </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -52,12 +60,12 @@ const mainNavItems: NavItem[] = [
         </SidebarHeader>
 
         <SidebarContent>
-            <NavMain :items="mainNavItems" />
+            <NavMain :items="mainNavItems"/>
         </SidebarContent>
 
         <SidebarFooter>
-            <NavUser />
+            <NavUser/>
         </SidebarFooter>
     </Sidebar>
-    <slot />
+    <slot/>
 </template>

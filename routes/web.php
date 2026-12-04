@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContractorController;
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\RequesterController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
@@ -34,6 +36,10 @@ Route::middleware(['auth', 'requester'])->post('/projects/{project}/accept-cost'
 
 Route::middleware(['auth', 'requester'])->post('/projects/{project}/upload-file', [ProjectController::class, 'uploadFile'])->name('projects.uploadFile');
 Route::middleware(['auth', 'contractor'])->get('/projects/{project}/download-file/{file}', [ProjectController::class, 'downloadFile'])->name('projects.downloadFile');
+Route::middleware(['auth'])->get('/projects/{project}/invoice', [InvoiceController::class, 'generateInvoice'])->name('projects.invoice');
+
+Route::middleware(['auth'])->get('/users/{user}/profile', [UserController::class, 'profile'])->name('users.profile');
+Route::middleware(['auth', 'contractor'])->post('/users/{user}/upload-picture', [UserController::class, 'uploadPicture'])->name('users.upload-picture');
 
 
 require __DIR__.'/settings.php';
